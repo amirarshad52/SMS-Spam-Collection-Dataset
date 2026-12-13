@@ -1,0 +1,54 @@
+Raw shape: (5572, 5)
+Raw columns: ['v1', 'v2', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4']
+Cleaned shape: (5169, 2)
+Missing values:
+label      0
+message    0
+dtype: int64
+Duplicate rows: 0
+Class counts:
+label
+ham     4516
+spam     653
+Name: count, dtype: int64
+label
+ham     4516
+spam     653
+Name: count, dtype: int64
+        count        mean    50%    max
+label                                  
+ham    4516.0   70.459256   52.0  910.0
+spam    653.0  137.891271  149.0  224.0
+Training samples: 4135
+Testing samples: 1034
+                  Model Test Accuracy Precision Recall     F1
+             Linear SVM        98.16%    98.15% 98.16% 98.12%
+Multinomial Naive Bayes        98.07%    98.09% 98.07%  98.0%
+          Random Forest        97.49%    97.56% 97.49% 97.36%
+    Logistic Regression         97.1%    97.16%  97.1% 96.95%
+Best model: Linear SVM
+Test accuracy: 98.16 %
+Weighted F1: 98.12 %
+
+Classification report:
+              precision    recall  f1-score   support
+
+         ham       0.98      1.00      0.99       903
+        spam       0.97      0.88      0.92       131
+
+    accuracy                           0.98      1034
+   macro avg       0.98      0.94      0.96      1034
+weighted avg       0.98      0.98      0.98      1034
+
+5-Fold weighted F1 scores: [0.9861 0.9874 0.9832 0.9852 0.9854]
+Mean CV weighted F1: 98.55 %
+CV standard deviation: 0.14 %
+Rows = actual, columns = predicted
+             Predicted ham  Predicted spam
+Actual ham             900               3
+Actual spam             16             115
+Saved: SMS_Spam_Best_Model.pkl
+Sample predictions:
+SPAM  -> Congratulations! You have won a free prize. Call now to claim it.
+HAM   -> Hey, are we still meeting for class tomorrow?
+Model reload verification: PASSED

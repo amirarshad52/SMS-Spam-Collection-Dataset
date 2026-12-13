@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMS Spam Detector | Aamir Arshad</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:14px;background-color:#17483f;background-image:repeating-linear-gradient(120deg,#ffffff05 0 1px,transparent 1px 5px);color:#173d34;font:15px Arial,sans-serif}
+main{width:min(720px,100%);min-width:0;background:#fffaec;padding:32px 42px 22px;box-shadow:0 4px #d5ccb4,0 8px #fff6dd,0 22px 46px #001f1b77;border-radius:5px;position:relative}
+header{position:relative;padding-bottom:21px;border-bottom:3px double #9eaa96;margin-bottom:18px}
+svg{position:absolute;right:-8px;top:-14px;width:158px}
+small,label,#count{font:bold 12px 'Courier New',monospace;letter-spacing:1.4px;text-transform:uppercase}
+small{color:#ad422b}
+h1{font:normal 52px/1 Georgia,'Times New Roman',serif;letter-spacing:-2.2px;margin:10px 0}
+p{margin:0;color:#53635b;line-height:1.45}
+.row,footer,nav,.examples,aside{display:flex;align-items:center;justify-content:space-between;gap:14px}
+button,a{color:inherit;font:600 14px Arial,sans-serif;cursor:pointer;background:none;border:0;padding:0;text-underline-offset:4px}
+button:hover,a:hover{color:#a63c24}
+textarea{display:block;width:100%;resize:none;background:#fffef8;border:1px solid #a4ad9f;border-radius:4px;font:18px/1.5 Arial,sans-serif;color:#192e29;padding:15px;height:112px;margin:9px 0}
+textarea:focus{outline:2px solid #347962}
+#count{letter-spacing:0;color:#5c695e}
+.examples{justify-content:start;font-size:14px;color:#546358;gap:13px}
+.examples button{text-decoration:underline;color:#215a4b}
+#check{background:#17483f;color:#fffbed;padding:15px 24px;border-radius:4px;font-size:16px}
+#check:hover{background:#276253}
+#check:disabled{opacity:.65;cursor:default}
+aside{justify-content:start;margin:18px 0;padding:16px 0;border-block:1px dashed #9fa998;min-height:89px;gap:24px}
+strong{font:bold 17px 'Courier New',monospace;text-align:center;letter-spacing:1px;white-space:nowrap;border:3px double;padding:7px 12px;transform:rotate(-4deg);border-radius:4px}
+.spam strong{color:#b03923}.ham strong{color:#176347}
+footer{font-size:14px}footer b{font:italic bold 19px Georgia,serif}nav{gap:20px}nav a{text-decoration:none}nav a:after{content:' ↗';font-family:'DejaVu Sans','Segoe UI Symbol',sans-serif;color:#aa452e}
+@media(max-width:680px){
+ main{padding:22px 18px 16px}svg{width:19%;right:-6px;top:-7px}h1{font-size:clamp(24px,7vw,42px);letter-spacing:-1px}
+ header p{font-size:14px}header{margin-bottom:12px;padding-bottom:12px}
+ .actions,footer{flex-direction:column;gap:10px}#check{width:100%;padding:12px}
+ textarea{height:100px;font-size:16px;padding:10px}
+ aside{gap:12px;margin:12px 0;padding:10px 0;font-size:13px}
+ strong{font-size:14px;padding:6px}small,label{font-size:10px}
+ nav{gap:12px}nav a,.examples button,.examples{font-size:13px}
+}
+@media(max-height:660px){main{padding-block:14px}textarea{height:76px}aside{min-height:64px;margin:10px 0;padding:8px 0}header{padding-bottom:9px;margin-bottom:10px}svg{top:-5px;width:16%}h1{margin:6px 0}}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 180 138" aria-hidden="true">
+<g transform="rotate(9 113 66)">
+<rect x="69" y="12" width="92" height="111" fill="#faeaca" stroke="#b8462b" stroke-width="6" stroke-dasharray="4 4"/>
+<rect x="75" y="18" width="80" height="99" fill="#b8462b"/>
+<g stroke="#ffedc8" fill="none"><rect x="79" y="22" width="72" height="91"/>
+<path d="M115 38v12m-14-9 5 10m-17-2 10 8m29-16-5 10m17-2-10 8" stroke-width="2"/>
+<g stroke-width="2.5"><rect x="91" y="61" width="48" height="31"/><path d="M91 61l24 19 24-19M91 92l17-17m31 17-17-17"/></g></g>
+<text x="115" y="107" fill="#fff3cf" text-anchor="middle" font-family="monospace" font-weight="bold" letter-spacing="4" font-size="12">SMS</text></g>
+<g fill="none" stroke="#1a453a" stroke-width="2" opacity=".74"><path id="wave" d="M3 74q15-10 34 0t34 0 34 0"/><use href="#wave" y="7"/><use href="#wave" y="14"/><use href="#wave" y="21"/></g>
+</svg>
+<small>Message screening</small>
+<h1>SMS Spam Detector</h1>
+<p>Check an English text message for signs of spam.</p>
+</header>
+<div class="row"><label for="msg">Your message</label><button id="clear">Clear</button></div>
+<textarea id="msg" maxlength="2000" placeholder="Type or paste your SMS here…" spellcheck="false"></textarea>
+<div class="row actions"><div class="examples">Try a sample <button id="promo">Prize offer</button><button id="chat">Casual chat</button></div>
+<button id="check" disabled>Check message &nbsp; →</button></div>
+<aside aria-live="polite"><strong></strong><p></p></aside>
+<footer><span>By <b>Aamir Arshad</b></span><nav>
+<a href="https://github.com/amirarshad52" target="_blank" rel="noopener">GitHub</a>
+<a href="https://www.linkedin.com/in/aamir-arshad-40531725a/" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://github.com/amirarshad52/SMS-Spam-Collection-Dataset" target="_blank" rel="noopener">Repository</a>
+</nav></footer></main>
+<script src="weights.js"></script>
+<script>
+const get=id=>document.getElementById(id), msg=get('msg'), check=get('check'), panel=document.querySelector('aside')
+const states={
+ idle:['READY','Enter a message or choose a sample to get a prediction.'],
+ spam:['SPAM','Verify the sender before opening links or sharing personal details.'],
+ ham:['NOT SPAM','This looks like a regular text. Still verify unexpected requests for money or personal details.'],
+ unknown:['UNSURE','Too few familiar patterns. Try a longer English message.'],
+ error:['ERROR','Check that weights.js is beside index.html, or restart the Python app.']
+}
+function show(key){
+ panel.className=key
+ panel.querySelector('strong').textContent=states[key][0]
+ panel.querySelector('p').textContent=states[key][1]
+}
+let revision=0
+function reset(){
+ revision++
+ check.disabled=!msg.value.trim()
+ show('idle')
+}
+msg.oninput=reset
+for(const [id,text] of Object.entries({promo:'Free entry! You have won a £1000 cash prize. Call now to claim!',chat:'Hey, are we meeting after class?',clear:''})){
+ get(id).onclick=()=>{msg.value=text;reset();msg.focus()}
+}
+function classify(value){
+ const chars=Array.from(value.toLowerCase().trim().replace(/\s+/gu,' '))
+ const counts=new Map()
+ for(let n=3;n<=5;n++)for(let i=0;i+n<=chars.length;i++){
+  const key=chars.slice(i,i+n).join('')
+  if(Object.hasOwn(weights.features,key)) counts.set(key,(counts.get(key)||0)+1)
+ }
+ let dot=0,norm=0
+ for(const [key,count] of counts){
+  const [idf,w]=weights.features[key], tfidf=(1+Math.log(count))*idf
+  dot+=tfidf*w
+  norm+=tfidf**2
+ }
+ return norm?(weights.bias+dot/Math.sqrt(norm)>0?'spam':'ham'):'unknown'
+}
+check.onclick=async()=>{
+ const current=revision
+ check.disabled=true
+ try{
+  let label
+  if(typeof weights!=='undefined')label=classify(msg.value)
+  else if(location.protocol!=='file:'){
+   const res=await fetch('/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg.value})})
+   label=(await res.json()).label
+  }
+  if(current===revision)show(label||'error')
+ }catch{if(current===revision)show('error')}
+ finally{if(current===revision)check.disabled=false}
+}
+reset()
+</script></html>
