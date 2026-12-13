@@ -2,6 +2,8 @@
 
 **Aamir Arshad** · [LinkedIn](https://www.linkedin.com/in/aamir-arshad-40531725a/) · [GitHub](https://github.com/amirarshad52) · [Repository](https://github.com/amirarshad52/SMS-Spam-Collection-Dataset)
 
+**[Try the live demo](https://sms-spam-detector-amirarshad52.mauvejam4096.chatgpt.site)** · No installation required. Your message stays in your browser.
+
 Paste an English SMS, choose **Check message**, and see whether the model flags it as spam. Try **Prize offer** and **Casual chat** to compare the two outcomes. The app returns **Unsure** when it recognizes no text patterns.
 
 ![The SMS Spam Detector flagging a cash prize message](SMS%20prediction%20web.png)
@@ -11,8 +13,6 @@ Paste an English SMS, choose **Check message**, and see whether the model flags 
 **Browser only** — Extract the ZIP and open `index.html` in a modern browser. Keep `weights.js` beside it. The browser computes predictions locally without sending the message to a server.
 
 **Python app** — If local files are blocked or you want the API, double-click `start.bat` on Windows or run `python3 app.py` on macOS/Linux. Use Python 3.11 or 3.12. No pip packages are required for inference. Open the URL printed in the terminal if the browser does not launch. Press Ctrl+C to stop.
-
-**GitHub Pages** — After pushing the new files, go to Settings → Pages → Deploy from a branch → main → / (root) → Save. The browser version runs at https://amirarshad52.github.io/SMS-Spam-Collection-Dataset/ once deployment succeeds. Pages serves static files only. Review dataset permissions and personal information before publishing.
 
 ## How it works
 
